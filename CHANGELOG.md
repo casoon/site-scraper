@@ -9,6 +9,7 @@ All notable changes to this project are documented here. Format loosely follows
 ### Changed
 
 - **Pages:** the project site uses the current shared theme (0.27.0).
+- **Pages:** the footer links the matching CASOON service page.
 - **Installer:** on an Intel Mac `install.sh` stops with a clear message and the command to build
   from source, instead of failing on a download that does not exist. Supported platforms:
   [Installation](https://casoon.github.io/site-scraper/docs/getting-started/installation/).

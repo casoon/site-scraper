@@ -9,6 +9,7 @@ export default defineConfig({
   integrations: [
     casoonPages({
       name: 'site-scraper',
+      casoon: { path: '/tool-engineering/', label: 'Tool Engineering' },
       description:
         'A fast Rust CLI for creating self-contained static copies and full-page screenshots of websites.',
       tagline: 'Static copies and screenshots of sites',
