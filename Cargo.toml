@@ -4,6 +4,7 @@ version = "1.4.6"
 edition = "2021"
 description = "CLI utility to mirror a website (HTML + CSS) into a local folder."
 license = "MIT"
+repository = "https://github.com/casoon/site-scraper"
 
 [[bin]]
 name = "site-scraper"
@@ -30,3 +31,7 @@ chromiumoxide = { version = "0.9", optional = true }
 futures = { version = "0.3", optional = true }
 runemark = { version = "0.3.3", features = ["progress"] }
 flate2 = "1"
+
+# Profile for release builds made by dist
+[profile.dist]
+inherits = "release"

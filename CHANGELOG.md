@@ -6,13 +6,21 @@ All notable changes to this project are documented here. Format loosely follows
 
 ## [Unreleased]
 
+### Added
+
+- **Install:** shell and PowerShell installers in every release; prebuilt binaries for Intel Macs
+  and for Windows (x64 and arm64). Supported platforms:
+  [Installation](https://casoon.github.io/site-scraper/docs/getting-started/installation/).
+
 ### Changed
 
 - **Pages:** the project site uses the current shared theme (0.27.0).
 - **Pages:** the footer links the matching CASOON service page.
-- **Installer:** on an Intel Mac `install.sh` stops with a clear message and the command to build
-  from source, instead of failing on a download that does not exist. Supported platforms:
-  [Installation](https://casoon.github.io/site-scraper/docs/getting-started/installation/).
+- **Install:** the installer puts `site-scraper` into `~/.local/bin`; `install.sh` forwards to it
+  and still honours `INSTALL_DIR`.
+- **Release:** releases are built with dist. Archives are named `site-scraper-<target>.tar.gz`
+  (`.zip` on Windows), Linux builds are static (musl), and every release carries `sha256.sum`, a
+  CycloneDX SBOM and a signed build provenance attestation for each file.
 - **Pages:** the start page shows a recorded crawl of casoon.dev and a diagram of how a crawl
   works; the new guide [How a crawl works](https://casoon.github.io/site-scraper/docs/guides/how-a-crawl-works/)
   walks through one run, and the [CLI reference](https://casoon.github.io/site-scraper/docs/reference/cli/)
@@ -20,8 +28,6 @@ All notable changes to this project are documented here. Format loosely follows
 - **Pages:** the footer follows the page language instead of always showing German text, and the
   start page now carries a release teaser, an FAQ and a closing link to the quickstart
   (theme 0.12.3).
-
-- Releases: every archive carries a signed build provenance attestation and the release has a `SHA256SUMS`; `install.sh` verifies the download against it before installing
 
 ## [1.4.6] - 2026-09-15
 

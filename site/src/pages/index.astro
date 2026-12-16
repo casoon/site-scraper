@@ -42,7 +42,11 @@ open output/www.example.com/index.html`;
       commands={[
         {
           label: 'macOS · Linux',
-          command: 'curl -fsSL https://raw.githubusercontent.com/casoon/site-scraper/main/install.sh | bash',
+          command: "curl --proto '=https' --tlsv1.2 -LsSf https://github.com/casoon/site-scraper/releases/latest/download/site-scraper-installer.sh | sh",
+        },
+        {
+          label: 'Windows',
+          command: 'powershell -ExecutionPolicy Bypass -c "irm https://github.com/casoon/site-scraper/releases/latest/download/site-scraper-installer.ps1 | iex"',
         },
         {
           label: 'cargo',
@@ -137,7 +141,7 @@ open output/www.example.com/index.html`;
       },
       {
         q: 'How do I verify a downloaded release binary is genuine?',
-        a: "Check it against the release's SHA256SUMS and its signed build provenance attestation with gh attestation verify. install.sh does both automatically before installing.",
+        a: "Each release lists the hashes of all files in sha256.sum and carries a signed build provenance attestation for every file. Check a download with shasum against its .sha256 file and with gh attestation verify.",
       },
       {
         q: "Does the crawl follow a site's sitemap?",
