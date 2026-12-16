@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format loosely follows
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-16
+
 ### Added
 
 - **Install:** shell and PowerShell installers in every release; prebuilt binaries for Intel Macs
