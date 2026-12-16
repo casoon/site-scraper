@@ -1,13 +1,14 @@
 ---
 title: Installation
-description: Install a prebuilt binary for Linux or macOS, use Cargo, or build site-scraper from source.
+description: Install a prebuilt binary for macOS, Linux or Windows, use Cargo, or build site-scraper from source.
 order: 1
 ---
 
 <Tabs
   label="Installation method"
   tabs={[
-    { id: 'release', label: 'Release binary' },
+    { id: 'release', label: 'macOS / Linux' },
+    { id: 'windows', label: 'Windows' },
     { id: 'cargo', label: 'Cargo' },
     { id: 'source', label: 'Source' },
   ]}
@@ -15,12 +16,15 @@ order: 1
 <div slot="release">
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/casoon/site-scraper/main/install.sh | bash
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/casoon/site-scraper/releases/latest/download/site-scraper-installer.sh | sh
 ```
 
-The installer detects the platform and installs the latest release to `~/.local/bin` unless
-`INSTALL_DIR` is set. Release binaries exist for Linux (x86_64, arm64) and macOS on Apple silicon
-(arm64); on any other platform, use Cargo or build from source.
+</div>
+<div slot="windows">
+
+```powershell
+powershell -ExecutionPolicy Bypass -c "irm https://github.com/casoon/site-scraper/releases/latest/download/site-scraper-installer.ps1 | iex"
+```
 
 </div>
 <div slot="cargo">
@@ -40,6 +44,12 @@ cargo install --path .
 
 </div>
 </Tabs>
+
+The installer picks the build for your platform and installs it to `~/.local/bin` (on Windows
+`%USERPROFILE%\.local\bin`). Release builds exist for macOS (Apple silicon and Intel), Linux
+(x86_64 and arm64, statically linked) and Windows (x64 and arm64). To install into another
+directory, set `SITE_SCRAPER_UNMANAGED_INSTALL=/path/to/dir`. The older `install.sh` link still
+works and forwards to this installer.
 
 ## Headless support
 

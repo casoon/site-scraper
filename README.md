@@ -13,28 +13,35 @@ When migrating client websites from a CMS (WordPress, TYPO3, Drupal, etc.) to a 
 
 ## Installation
 
-### via curl
+### macOS and Linux
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/casoon/site-scraper/main/install.sh | bash
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/casoon/site-scraper/releases/latest/download/site-scraper-installer.sh | sh
 ```
 
-Custom install directory:
+### Windows (PowerShell)
 
-```sh
-INSTALL_DIR=~/.local/bin curl -fsSL https://raw.githubusercontent.com/casoon/site-scraper/main/install.sh | bash
+```powershell
+powershell -ExecutionPolicy Bypass -c "irm https://github.com/casoon/site-scraper/releases/latest/download/site-scraper-installer.ps1 | iex"
 ```
 
-The installer checks the download against the release's `SHA256SUMS` before installing it.
+The installer picks the build for your platform and puts `site-scraper` into `~/.local/bin`
+(on Windows into `%USERPROFILE%\.local\bin`). Release builds exist for macOS (Apple silicon and
+Intel), Linux (x86_64 and arm64, static) and Windows (x64 and arm64), all with headless support.
+To install somewhere else, set `SITE_SCRAPER_UNMANAGED_INSTALL=/path/to/dir`. The older
+`install.sh` still works and forwards to this installer; `INSTALL_DIR` is still honoured there.
+
+### Verify the download
 
 Official binaries come only from the
 [GitHub releases of `casoon/site-scraper`](https://github.com/casoon/site-scraper/releases) —
-built there by the release workflow, never on a developer machine. To verify a
-download by hand, check the hash and the signed build provenance:
+built there by the release workflow, never on a developer machine. Each release lists all hashes
+in `sha256.sum` and carries a signed build provenance attestation for every file. To check a
+download by hand:
 
 ```bash
-grep " <file>.tar.gz" SHA256SUMS | shasum -a 256 -c
-gh attestation verify <file>.tar.gz --repo casoon/site-scraper
+shasum -a 256 -c site-scraper-aarch64-apple-darwin.tar.gz.sha256
+gh attestation verify site-scraper-aarch64-apple-darwin.tar.gz --repo casoon/site-scraper
 ```
 
 ### via Cargo
